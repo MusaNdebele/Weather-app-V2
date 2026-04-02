@@ -11,9 +11,6 @@ document.getElementById("weatherBtn").addEventListener('click', () => {
     }
 })
 
-//declaring my API key
-const apiKey = 'ec07478158fa6d49234bb9d1a8063efd';
-
 //this is a function that fetches weather data using JS's fetch() and await/async
 async function weatherBtn(city) {
     
@@ -22,8 +19,8 @@ async function weatherBtn(city) {
 
     try {
         const response = await fetch(
-            `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric` //metric means it will be in celcius.
-        )
+            `/api/weather?city=${encodeURIComponent(city)}` //here i am calling the server, not openWeathermap directly - this way, my API key is not exposed
+        );
         if (!response.ok) {
             throw new Error('City not found :(');
         }
